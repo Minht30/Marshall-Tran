@@ -16,9 +16,7 @@ interface Props {
   image?: string;
 }
 const { title, description = site.description, image } = Astro.props;
-const fullTitle = title
-  ? `${title} | ${site.name}`
-  : `${site.name} | Front-end developer and computer engineering graduate`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Computer Engineering Graduate`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 ---

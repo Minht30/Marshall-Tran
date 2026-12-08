@@ -4,10 +4,10 @@ export const site = {
   shortName: 'Minh Tran',
   resume: '/docs/minh-marshall-tran-resume.pdf',
   nickname: 'Marshall',
-  role: 'Front-end developer and computer engineering graduate',
+  role: 'Computer Engineering graduate',
   url: 'https://minhcode.netlify.app',
   description:
-    'Minh Tran: computer engineering graduate from Toronto Metropolitan University, front-end developer, and builder of accessible, real-world web and mobile products.',
+    'Minh Marshall Tran: Computer Engineering graduate from Toronto Metropolitan University, building accessible, real-world web and mobile products.',
   contact: {
     email: 'qminh30k3@gmail.com',
     github: 'https://github.com/Minht30',
@@ -22,7 +22,7 @@ export const site = {
     { label: 'Credentials', href: '/credentials' },
     { label: 'Contact', href: '/#contact' },
   ],
-  status: 'Open to front-end and full-stack roles',
+  status: 'Open to new-grad roles',
   relocation: 'Open to relocating anywhere in Canada',
   languages: [
     { name: 'English', level: 'Native' },
