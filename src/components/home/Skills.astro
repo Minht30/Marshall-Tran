@@ -53,7 +53,13 @@ const ai = {
   ],
   also: ['ChatGPT', 'GitHub Copilot', 'Prompt engineering', 'OpenCV', 'YOLO11'],
 };
-const levelDots = { Native: 4, Fluent: 4, Elementary: 1, Learning: 1 } as Record<string, number>;
+// How full each language's bar is, and which colour its level badge uses.
+const levels: Record<string, { fill: number; tone: 'strong' | 'mid' | 'soft' }> = {
+  Native: { fill: 100, tone: 'strong' },
+  Fluent: { fill: 85, tone: 'strong' },
+  Elementary: { fill: 30, tone: 'mid' },
+  Learning: { fill: 15, tone: 'soft' },
+};
 ---
 
 <section class="sk" id="skills" aria-labelledby="sk-title">
@@ -115,15 +121,13 @@ const levelDots = { Native: 4, Fluent: 4, Elementary: 1, Learning: 1 } as Record
       </h3>
       <ul class="langs">
         {site.languages.map((l) => (
-          <li>
-            <span class="langs__name">{l.name}</span>
-            <span class="langs__level">
-              <span class="dots" aria-hidden="true">
-                {[1, 2, 3, 4].map((n) => (
-                  <i class:list={{ on: n <= (levelDots[l.level] ?? 2) }} />
-                ))}
-              </span>
-              {l.level}
+          <li class:list={['lang', `lang--${(levels[l.level] ?? levels.Elementary).tone}`]}>
+            <span class="lang__top">
+              <span class="lang__name">{l.name}</span>
+              <span class="lang__badge">{l.level}</span>
+            </span>
+            <span class="lang__bar" aria-hidden="true">
+              <i style={`--fill:${(levels[l.level] ?? levels.Elementary).fill}%`}></i>
             </span>
           </li>
         ))}
@@ -238,42 +242,66 @@ const levelDots = { Native: 4, Fluent: 4, Elementary: 1, Learning: 1 } as Record
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.7rem;
+    gap: 0.95rem;
   }
-  .langs li {
+  /* Name and level badge on one line, a full-width bar under it, so every bar lines up. */
+  .lang {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .lang__top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: var(--space-2);
-    padding-bottom: 0.7rem;
-    border-bottom: 1px solid var(--rule);
   }
-  .langs li:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
+  .lang__name {
+    font-weight: 700;
   }
-  .langs__name {
-    font-weight: 600;
+  .lang__badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font: 600 12px/1 var(--font-sans);
   }
-  .langs__level {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 14px;
-    color: var(--muted);
+  .lang--strong .lang__badge {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    border: 1px solid var(--ok-line);
   }
-  .dots {
-    display: inline-flex;
-    gap: 3px;
+  .lang--mid .lang__badge {
+    background: var(--mark-bg);
+    color: var(--accent-ink);
+    border: 1px solid var(--rule-strong);
   }
-  .dots i {
-    width: 14px;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--rule);
+  .lang--soft .lang__badge {
+    background: var(--wip-bg);
+    color: var(--wip-ink);
+    border: 1px solid var(--wip-line);
   }
-  .dots i.on {
-    background: var(--accent);
+  .lang__bar {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--surface-sunken);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    overflow: hidden;
+  }
+  .lang__bar i {
+    display: block;
+    height: 100%;
+    width: var(--fill);
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+    transform-origin: left;
+  }
+  .lang--soft .lang__bar i {
+    background: var(--wip-ink);
+  }
+  :global(.js-anim) .set:not(:global(.is-in)) .lang__bar i {
+    transform: scaleX(0);
+  }
+  :global(.js-anim) .set .lang__bar i {
+    transition: transform 1100ms cubic-bezier(0.32, 0.72, 0, 1) 200ms;
   }
 
   @media (max-width: 1023px) {
