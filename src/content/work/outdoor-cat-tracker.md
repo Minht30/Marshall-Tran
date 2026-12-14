@@ -3,7 +3,7 @@ title: Outdoor Cat Tracker
 order: 1
 context: TMU engineering capstone, Sep 2025 - Apr 2026
 summary: A LoRa collar, a home base and a mobile app that show where an outdoor cat is and alert the owner when it leaves a safe zone.
-role: I designed and built the mobile app, in a team of 4
+role: I designed and built the mobile app and wrote the Flask API, in a team of 4
 tags: [React Native, Expo, Firebase, Figma, LoRa]
 cover: ../../../Images/outdoor-cat-tracker/site-hero-image.png
 coverAlt: A white cat wearing the tracker prototype on a harness, beside the app's welcome screen

@@ -27,7 +27,7 @@ export const site = {
   languages: [
     { name: 'English', level: 'Native' },
     { name: 'Vietnamese', level: 'Native' },
-    { name: 'French', level: 'Elementary' },
+    { name: 'French', level: 'Learning' },
     { name: 'Japanese', level: 'Elementary' },
   ],
 } as const;

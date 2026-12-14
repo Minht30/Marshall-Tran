@@ -1,26 +1,26 @@
 ---
 title: TTC Transit Tracker
-tagline: Live TTC arrivals and alerts app
+tagline: TTC arrivals and alerts, from live transit data
 year: 2026
 order: 1
 group: coursework
 context: TMU COE 892, Jan - Apr 2026
-stack: [React, TypeScript, FastAPI, PostgreSQL, Supabase, GitHub Actions]
+stack: [React, Vite, FastAPI, Python, Supabase, GitHub Actions]
 cover: ../../../Images/TTC_tracker/DashboardPage.png
 coverAlt: TTC Transit Tracker dashboard with live system information and arrivals
 links:
-  - { label: Live app, href: 'https://ttc-app-tmu.web.app/' }
   - { label: Source code, href: 'https://github.com/Minht30/TTC_Tracker' }
 role: 'Built the front end and the API, and set up the deployment'
+note: The app is no longer running, so there is no live link.
 highlights:
-  - 'A React and TypeScript front end, a FastAPI back end and an async worker that pulls live TTC GTFS-Realtime data every 30 seconds into PostgreSQL.'
-  - '13 REST endpoints for alerts, arrivals, analytics and route or station detail, with SQL joins, schema migrations and feed validation in Supabase.'
-  - 'GitHub Actions run the worker on a schedule and deploy to Firebase Hosting and Render.'
-  - 'Client-side caching and retry logic smooth over gaps between the live and static GTFS feeds.'
+  - 'A distributed system: a React and Vite front end, a FastAPI back end and a separate Python worker that ingested live GTFS-Realtime and static GTFS feeds into Supabase Postgres.'
+  - '12+ REST API endpoints for alerts, arrivals, analytics and route or station detail.'
+  - 'While it ran: Firebase Hosting for the front end, Render for the back end, and GitHub Actions for scheduled worker jobs and automated tests.'
+  - 'Benchmarked data integrity across 50,000+ daily transit records with automated API test runs, and traced REST API inconsistencies back to their source through system logs.'
 gallery:
   - { src: '../../../Images/TTC_tracker/DashboardPage.png', alt: 'TTC Transit Tracker dashboard with live system information and arrivals', caption: 'The live dashboard with system status and arrivals.' }
   - { src: '../../../Images/TTC_tracker/SubwayLines.png', alt: 'Subway line view with stations for each TTC line', caption: 'Browsing the subway lines and their stations.' }
   - { src: '../../../Images/TTC_tracker/Supabase table.png', alt: 'Supabase table of stored transit records', caption: 'The stored transit records behind the analytics.' }
 ---
 
-A distributed transit app: a React and TypeScript front end, a FastAPI back end with 13 REST endpoints, and a worker that pulls live TTC GTFS-Realtime data every 30 seconds into PostgreSQL.
+A distributed transit app: a React and Vite front end, a FastAPI back end with 12+ REST endpoints, and a Python worker that ingested live TTC transit feeds into Supabase Postgres.

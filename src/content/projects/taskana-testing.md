@@ -13,8 +13,8 @@ links:
   - { label: Source code, href: 'https://github.com/Minht30/Taskana_Test' }
 role: 'Wrote test suites and ran the LLM test generation study, in a team of 4'
 highlights:
-  - '40+ test methods covering 230 test cases, using control-flow graph, input space partitioning, logic-based and mutation testing.'
-  - 'A Maven build and Docker-based CI across H2, PostgreSQL and Oracle-compatible schemas.'
+  - 'Applied 5 structured testing methods, including mutation and LLM-assisted testing, with 40+ automated regression test scenarios.'
+  - 'Docker and Maven for multi-database CI across H2 and PostgreSQL.'
   - 'Used Ollama to generate test cases with a local LLM, then compared them with hand-written JUnit suites.'
   - 'Reviewed teammates'' pull requests and kept the test documentation up to date.'
 gallery:
@@ -24,4 +24,4 @@ gallery:
   - { src: '../../../Images/taskana-testing/coverage-summary-table.png', alt: 'Coverage summary table used for mutation benchmarking', caption: 'Coverage summary used for mutation benchmarking.' }
 ---
 
-Five testing methods applied to an open-source Spring Boot REST API: 40+ test methods covering 230 test cases, LLM-assisted test generation compared with hand-written suites, and Docker-based CI across databases.
+Five testing methods applied to the open-source TASKANA Java and Spring Boot REST API: 40+ automated regression test scenarios, LLM-assisted test generation with Ollama, and Docker-based CI across databases.

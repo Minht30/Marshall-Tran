@@ -1,6 +1,6 @@
 ---
 title: Waste sorter
-tagline: Waste lookup for residents on brampton.ca
+tagline: Waste lookup developed for Brampton residents
 year: 2025
 order: 6
 group: brampton
@@ -8,9 +8,9 @@ context: City of Brampton, Jul - Sep 2025
 stack: [SharePoint Online, JavaScript, HTML, CSS, WCAG 2.1]
 cover: '../../../Images/waste-management/City of Brampton - Garbage and Recycling - WasteSorter Element.png'
 coverAlt: The waste sorter search on the City of Brampton Garbage and Recycling page
-role: 'Built the search, the pages and the sorter data'
+role: 'Developed the search, the pages and the sorter data'
 highlights:
-  - 'The resident-facing waste lookup on brampton.ca, for self-service disposal guidance.'
+  - 'Developed a resident-facing waste lookup for brampton.ca, for self-service disposal guidance.'
   - 'A larger, better categorized sorter database for faster search.'
   - 'Custom search and SEO improvements in HTML, CSS, JavaScript and SharePoint Online.'
   - 'Responsive pages that meet AODA and WCAG 2.1.'
@@ -21,4 +21,4 @@ gallery:
 codeNote: 'Source code: private, City of Brampton'
 ---
 
-The resident-facing waste lookup on brampton.ca: custom search and layouts, and a larger, better categorized sorter database.
+A resident-facing waste lookup developed for brampton.ca: custom search and layouts, and a larger, better categorized sorter database.
